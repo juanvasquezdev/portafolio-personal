@@ -20,7 +20,7 @@ Sitio personal bilingüe (ES/EN) de un desarrollador full stack que también es 
 
 ## Decisiones técnicas
 
-- **Animación solo con CSS.** *Problema:* motion y Lenis sumaban JS a una página que es casi todo contenido. *Decisión:* aparición al scroll con `animation-timeline: view()`; los componentes marcan qué anima con `data-reveal`. *Por qué:* el JS propio inicial quedó en **10,8 KiB gzip**. Donde el navegador no lo soporta, el contenido se ve quieto, y `prefers-reduced-motion` lo apaga todo.
+- **Animación solo con CSS.** *Problema:* motion y Lenis sumaban JS a una página que es casi todo contenido. *Decisión:* aparición al scroll con `animation-timeline: view()`; los componentes marcan qué anima con `data-reveal`. *Por qué:* el JS propio inicial pesa **12,3 KiB gzip** en el build actual. Donde el navegador no lo soporta, el contenido se ve quieto, y `prefers-reduced-motion` lo apaga todo.
 - **CSP estricta sin renunciar al render estático.** *Problema:* un nonce por request obliga a renderizar cada visita. *Decisión:* los estilos van sin `'unsafe-inline'` (lo único inline es el `style` fijo de `next/image`, permitido por su hash), y `script-src-attr 'none'`. *Por qué:* los scripts sí conservan `'unsafe-inline'`, porque Next mete el payload de RSC inline y cambia con el contenido. Lo medí: con SRI y sin `'unsafe-inline'` la página no hidrata.
 - **i18n estático con contenido tipado.** *Problema:* dos idiomas sin duplicar datos ni mandar los dos al navegador. *Decisión:* `/es` y `/en` salen del build, y los textos viven en `content/` como `L<T>` (un campo por idioma, verificado por TypeScript). *Por qué:* el servidor resuelve el idioma antes de pasar los datos a cada sección, así que el cliente solo recibe el suyo.
 - **Datos oficiales de World Athletics.** *Problema:* las marcas de un atleta tienen que ser verificables. *Decisión:* los resultados se copian del perfil oficial como datos (fecha, marca en metros, puesto) y la marca personal se calcula de ellos, no se escribe aparte. *Por qué:* un dato vive en un solo lugar, y el formato (`2,05 m` / `2.05 m`) lo pone cada idioma.
@@ -32,8 +32,8 @@ Sitio personal bilingüe (ES/EN) de un desarrollador full stack que también es 
 | Qué | Resultado |
 |---|---|
 | Lighthouse móvil, `/es` y `/en` | Performance 94 · Accesibilidad 100 · Buenas prácticas 100 · SEO 100 |
-| JS inicial propio (gzip) | 10,8 KiB (presupuesto: 30 KiB) |
-| JS inicial del framework (gzip) | 126,5 KiB (react-dom + runtime de Next) |
+| JS inicial propio de `/es` y `/en` (gzip 9) | 12,3 KiB (presupuesto: 30 KiB) |
+| JS inicial del framework en ambas rutas (gzip 9) | 128,4 KiB (react-dom + runtime de Next) |
 | Pruebas | 13 pruebas de humo con Playwright en CI, contra el build de producción |
 | Contraste | AA en tema claro y oscuro, medido también sobre las fotos |
 

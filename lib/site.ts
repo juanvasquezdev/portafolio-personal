@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE, LOCALES } from "@/content/types";
+import { DEFAULT_LOCALE, LOCALES, type L, type Locale } from "@/content/types";
 
 /**
  * La URL pública del sitio, para todo lo que necesita una dirección absoluta:
@@ -30,14 +30,19 @@ export function isIndexable(): boolean {
   return !env || env === "production";
 }
 
+/** La dirección de una página en un idioma. Sin `slug`, la portada. */
+export function localePath(locale: Locale, slug?: L): string {
+  return slug ? `/${locale}/${slug[locale]}` : `/${locale}`;
+}
+
 /**
  * hreflang: cada idioma a su ruta y x-default a la del idioma por defecto (a
  * donde redirige la raíz). Rutas relativas; quien necesite absolutas las arma
  * contra siteUrl().
  */
-export function languageAlternates(): Record<string, string> {
+export function languageAlternates(slug?: L): Record<string, string> {
   return Object.fromEntries([
-    ...LOCALES.map((locale) => [locale, `/${locale}`]),
-    ["x-default", `/${DEFAULT_LOCALE}`],
+    ...LOCALES.map((locale) => [locale, localePath(locale, slug)]),
+    ["x-default", localePath(DEFAULT_LOCALE, slug)],
   ]);
 }

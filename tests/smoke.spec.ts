@@ -323,6 +323,55 @@ test("con movimiento reducido, nada de lo marcado con data-reveal queda transpar
 });
 
 // ---------------------------------------------------------------------------
+// Privacidad
+// ---------------------------------------------------------------------------
+
+const PRIVACIDAD = {
+  es: { path: "/es/privacidad", link: "Privacidad", rights: "Ley 1581 de 2012" },
+  en: { path: "/en/privacy", link: "Privacy", rights: "Law 1581 of 2012" },
+} as const;
+
+test("la política de privacidad se abre desde el pie, dice quién responde y cambia de idioma", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+
+  for (const lang of LANGS) {
+    const { path, link, rights } = PRIVACIDAD[lang];
+    await page.goto(`/${lang}`);
+    await page.getByRole("contentinfo").getByRole("link", { name: link }).click();
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
+
+    // Lo mínimo de la ley: quién responde, dónde vive, cómo se piden los datos y desde cuándo rige.
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading", { level: 1 })).toBeVisible();
+    for (const text of ["Juan José Vásquez Giraldo", "Cali, Valle del Cauca, Colombia", rights, "2026"]) {
+      await expect(main).toContainText(text);
+    }
+    await expect(main.locator('a[href^="mailto:"]')).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+
+    const head = page.locator("head");
+    const canonical = await head.locator('link[rel="canonical"]').getAttribute("href");
+    expect(new URL(canonical!).pathname).toBe(path);
+    await expect(head.locator('link[rel="alternate"][hreflang="es"]')).toHaveAttribute("href", /\/es\/privacidad$/);
+    await expect(head.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute("href", /\/en\/privacy$/);
+  }
+
+  await page.getByRole("group", { name: "Language" }).getByRole("link", { name: "ES" }).click();
+  await expect(page).toHaveURL(/\/es\/privacidad$/);
+  // Con el nombre del otro idioma no existe: 404, no una página a medias.
+  expect((await page.request.get("/en/privacidad")).status()).toBe(404);
+});
+
+test("el sitio no deja cookies y en el navegador solo guarda el tema", async ({ page, context }) => {
+  // Es lo que promete la política: si un día se guarda algo más, cambia primero el texto.
+  for (const path of ["/es", "/en", PRIVACIDAD.es.path, PRIVACIDAD.en.path]) await abrir(page, path);
+  await page.locator(".theme-toggle").click();
+
+  expect(await context.cookies()).toEqual([]);
+  expect(await page.evaluate(() => [Object.keys(localStorage), Object.keys(sessionStorage)])).toEqual([["theme"], []]);
+});
+
+// ---------------------------------------------------------------------------
 // SEO
 // ---------------------------------------------------------------------------
 

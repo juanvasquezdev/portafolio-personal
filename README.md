@@ -34,7 +34,7 @@ Sitio personal bilingüe (ES/EN) de un desarrollador full stack que también es 
 | Lighthouse móvil, `/es` y `/en` | Performance 94 · Accesibilidad 100 · Buenas prácticas 100 · SEO 100 |
 | JS inicial propio de `/es` y `/en` (gzip 9) | 12,3 KiB (presupuesto: 30 KiB) |
 | JS inicial del framework en ambas rutas (gzip 9) | 128,4 KiB (react-dom + runtime de Next) |
-| Pruebas | 13 pruebas de humo con Playwright en CI, contra el build de producción |
+| Pruebas | 15 pruebas de humo con Playwright en CI, contra el build de producción |
 | Contraste | AA en tema claro y oscuro, medido también sobre las fotos |
 
 Lighthouse simula un 4G lento; el LCP real, en local, es de ~300 ms.
@@ -53,7 +53,7 @@ npm run dev                       # http://localhost:3000
 |---|---|
 | `npm run build` y `npm start` | Build de producción y servidor, como en el deploy |
 | `npm run lint` | ESLint |
-| `npm run test:e2e` | Las 13 pruebas, contra el build de producción (la primera vez: `npx playwright install chromium`) |
+| `npm run test:e2e` | Las 15 pruebas, contra el build de producción (la primera vez: `npx playwright install chromium`) |
 | `npm run og` | Regenera `public/og/`. Si cambian el nombre o los tags del hero, hay que correrlo y commitear las imágenes: no se regeneran solas |
 | `npm run screenshots` | Regenera las capturas de este README en `docs/screenshots/` |
 
@@ -63,6 +63,7 @@ npm run dev                       # http://localhost:3000
 
 ```
 app/[lang]/       layout (metadata, JSON-LD) y página; /es y /en se generan en el build
+app/[lang]/[pagina]/  la política de privacidad: /es/privacidad y /en/privacy
 app/sitemap.ts    sitemap y robots.ts, con las reglas para previews
 components/       una sección, un componente
 content/          textos y datos bilingües tipados: perfil, proyectos, atletismo, SEO
@@ -72,3 +73,9 @@ public/og/        imagen para redes, una por idioma
 scripts/          imagen OG y capturas, con Chromium
 tests/            pruebas de humo con Playwright
 ```
+
+## Privacidad y licencia
+
+La política está en [/es/privacidad](https://juanvasquez.vercel.app/es/privacidad) y sus textos en `content/privacy.ts`. Dice solo lo que el sitio hace, y una prueba falla si el sitio deja una cookie o guarda en el navegador algo más que el tema.
+
+Todos los derechos reservados (ver [`LICENSE`](LICENSE)): el código está a la vista para que se pueda revisar, no para copiarlo. Si encuentras una falla de seguridad, escríbeme a juanjosevasquez1313@gmail.com antes de publicarla.

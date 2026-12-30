@@ -94,6 +94,26 @@ export type Profile = {
 };
 
 // ---------------------------------------------------------------------------
+// privacy.ts
+// ---------------------------------------------------------------------------
+
+export type Privacy = {
+  slug: L; // último tramo de la dirección: /es/privacidad, /en/privacy
+  link: L; // el enlace del pie
+  title: L;
+  description: L; // para buscadores
+  intro: L;
+  effective: L; // desde cuándo rige
+  emailLabel: L;
+  email: { value: string; href: string };
+  sections: {
+    title: L;
+    body: L<string[]>; // un párrafo por entrada
+    showEmail?: boolean; // muestra debajo el correo para pedir los datos
+  }[];
+};
+
+// ---------------------------------------------------------------------------
 // stack.ts
 // ---------------------------------------------------------------------------
 

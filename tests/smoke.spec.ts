@@ -213,6 +213,24 @@ test("los enlaces de contacto apuntan a donde dicen y los externos abren aparte 
   expect(nuevaPestaña.sinRel).toEqual([]);
 });
 
+test("los proyectos llevan el nombre que tienen hoy y el índice baja a cada uno", async ({ page }) => {
+  // Los sistemas cambiaron de nombre y Athletics Hub se eliminó: el que llega
+  // desde la empresa tiene que encontrar lo mismo en los dos sitios.
+  const retirados = /nudo|nyx|fast inventory|athletics hub/i;
+  const propios = { es: "Portafolio personal", en: "Personal portfolio" };
+
+  for (const lang of LANGS) {
+    await page.goto(`/${lang}`);
+    const titulos = page.locator("#proyectos .card h3");
+
+    await expect(titulos).toHaveText(["H&J Business", "H&J Retail Lite", propios[lang]]);
+    for (const enlace of await page.locator("#proyectos .index a").all()) {
+      await expect(page.locator(`[id="${(await enlace.getAttribute("href"))?.slice(1)}"]`)).toHaveCount(1);
+    }
+    expect(await page.locator("body").innerText()).not.toMatch(retirados);
+  }
+});
+
 test("Herramientas se ve en los dos idiomas, con sus 8 tarjetas y los enlaces a donde dicen", async ({
   page,
 }) => {

@@ -21,40 +21,25 @@ export const PROJECTS: Projects = {
 
   items: [
     {
-      slug: "athletics-hub",
-      title: { es: "Athletics Hub", en: "Athletics Hub" },
-      statusLabel: { es: "En construcción", en: "In progress" },
-      live: false,
-      problem: {
-        es: "Una liga de atletismo necesita llevar atletas, clubes, competencias, resultados y rankings en un solo sistema, con roles y permisos para cada persona.",
-        en: "An athletics league needs athletes, clubs, competitions, results and rankings in one system, with roles and permissions for each person.",
-      },
-      solution: {
-        es: "Plataforma propia en un monorepo: API en NestJS con Prisma y PostgreSQL, autenticación con hashing argon2id, y CI con tests de unidad, integración y E2E.",
-        en: "A platform of my own in a monorepo: NestJS API with Prisma and PostgreSQL, argon2id password hashing, and CI with unit, integration and E2E tests.",
-      },
-      stack: ["NestJS", "Bun", "Prisma", "PostgreSQL", "Docker", "React 19"],
-    },
-    {
-      slug: "nudo",
-      title: { es: "Nudo", en: "Nudo" },
-      statusLabel: { es: "En consolidación", en: "Consolidating" },
+      slug: "hj-business",
+      title: { es: "H&J Business", en: "H&J Business" },
+      statusLabel: { es: "En construcción", en: "In development" },
       live: false,
       problem: {
         es: "Empresas y familias que manejan inventario, ventas, deudas y caja en papel, sin datos para decidir.",
         en: "Businesses and families running inventory, sales, debts and cash on paper, with no data to make decisions.",
       },
       solution: {
-        es: "Primer eslabón de una plataforma de gestión más grande: un ERP multiempresa con varias sedes, inventario por sede, ventas, fiados y abonos, probado con el volumen de una cadena mediana. Las capas de IA que analizan y automatizan vienen después, sobre esta base.",
-        en: "The first link of a larger management platform: a multi-company ERP with several branches, per-branch inventory, sales, store credit and payments, load-tested at the volume of a mid-size chain. The AI layers that analyze and automate come next, on top of this base.",
+        es: "El núcleo de H&J Company Systems: un ERP multiempresa con varias sedes, inventario por sede, ventas, fiados y abonos, probado con el volumen de una cadena mediana. Cada empresa enciende solo los módulos que necesita.",
+        en: "The core of H&J Company Systems: a multi-company ERP with several branches, per-branch inventory, sales, store credit and payments, load-tested at the volume of a mid-size chain. Each company turns on only the modules it needs.",
       },
       stack: ["Next.js", "NestJS", "PostgreSQL", "Prisma"],
     },
     {
-      slug: "nudo-lite",
-      title: { es: "Nudo Lite", en: "Nudo Lite" },
-      statusLabel: { es: "En desarrollo", en: "In development" },
-      live: false,
+      slug: "hj-retail-lite",
+      title: { es: "H&J Retail Lite", en: "H&J Retail Lite" },
+      statusLabel: { es: "Disponible", en: "Available" },
+      live: true,
       problem: {
         es: "Comercios que llevan ventas, inventario y cartera en papel y necesitan un sistema sencillo que funcione en su propio equipo.",
         en: "Shops that track sales, stock and customer credit on paper and need a simple system that runs on their own computer.",
